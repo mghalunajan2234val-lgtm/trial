@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behavioral Experiment</title>
+    <script>
+        let startTime;
+        let endTime;
+
+        function startExperiment() {
+            startTime = new Date();
+            document.getElementById('welcome').style.display = 'none';
+            document.getElementById('conditionDisplay').style.display = 'block';
+        }
+
+        function readPassage() {
+            document.getElementById('conditionDisplay').style.display = 'none';
+            document.getElementById('passage').style.display = 'block';
+        }
+
+        function showQuiz() {
+            endTime = new Date();
+            document.getElementById('passage').style.display = 'none';
+            document.getElementById('quiz').style.display = 'block';
+        }
+
+        function endExperiment() {
+            const totalTime = (endTime - startTime) / 1000;
+            alert(`Total time spent: ${totalTime} seconds`);
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('welcome').style.display = 'block';
+        }
+    </script>
+</head>
+<body>
+    <div id="welcome" style="text-align: center;">
+        <h1>Welcome to the Behavioral Experiment</h1>
+        <button onclick="startExperiment()">Start Experiment</button>
+    </div>
+
+    <div id="conditionDisplay" style="display: none; text-align: center;">
+        <h2>Condition Display</h2>
+        <p>Here you will see the conditions of the experiment.</p>
+        <button onclick="readPassage()">Continue to Passage Reading</button>
+    </div>
+
+    <div id="passage" style="display: none; text-align: center;">
+        <h2>Passage Reading Section</h2>
+        <p>This is where the passage will be displayed for reading.</p>
+        <button onclick="showQuiz()">Continue to Quiz</button>
+    </div>
+
+    <div id="quiz" style="display: none; text-align: center;">
+        <h2>Quiz Section</h2>
+        <p>This is where the quiz will be presented.</p>
+        <button onclick="endExperiment()">End Experiment</button>
+    </div>
+</body>
+</html>
